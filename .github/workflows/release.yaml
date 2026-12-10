@@ -3,23 +3,23 @@ on:
     types: [created]
 
 permissions:
-    contents: write
-    packages: write
+  contents: write
 
 jobs:
-  releases-matrix:
+  release:
     name: release
     runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        goos: [linux, darwin]
-        goarch: [amd64, arm64]
     steps:
     - uses: actions/checkout@v7.0.1
       with:
+        fetch-depth: 0
         persist-credentials: false
-    - uses: wangyoucao577/go-release-action@v1.55
+    - uses: actions/setup-go@v7.1.0
       with:
-        github_token: ${{ secrets.GITHUB_TOKEN }}
-        goos: ${{ matrix.goos }}
-        goarch: ${{ matrix.goarch }}
+        go-version-file: go.mod
+    - uses: goreleaser/goreleaser-action@v7.3.0
+      with:
+        version: "~> v2"
+        args: release --clean
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

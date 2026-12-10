@@ -5,7 +5,8 @@ version: 'v0.0.3'
 workflows:
     '.github/workflows/release.yaml':
         - 'actions/checkout@v7.0.1'
-        - 'wangyoucao577/go-release-action@v1.55'
+        - 'actions/setup-go@v7.1.0'
+        - 'goreleaser/goreleaser-action@v7.3.0'
     '.github/workflows/test.yaml':
         - 'actions/checkout@v6.1.0'
 dependencies:
@@ -19,8 +20,13 @@ dependencies:
         commit: 'sha1-3d3c42e5aac5ba805825da76410c181273ba90b1'
         owner_id: 44036562
         repo_id: 197814629
-    'wangyoucao577/go-release-action@v1.55':
-        ref: 'v1.55'
-        commit: 'sha1-279495102627de7960cbc33434ab01a12bae144b'
-        owner_id: 1905370
-        repo_id: 245585491
+    'actions/setup-go@v7.1.0':
+        ref: 'v7.1.0'
+        commit: 'sha1-d8cbb8045d7f43706b9177cceb36c1f91a6644d5'
+        owner_id: 44036562
+        repo_id: 192624594
+    'goreleaser/goreleaser-action@v7.3.0':
+        ref: 'v7.3.0'
+        commit: 'sha1-a4f02ab5355a589de60d917a659ce617ed19b3de'
+        owner_id: 24697112
+        repo_id: 209873006

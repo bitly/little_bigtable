@@ -1,0 +1,39 @@
+version: 2
+
+project_name: little_bigtable
+
+builds:
+  - id: little_bigtable
+    main: .
+    binary: little_bigtable
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - linux
+      - darwin
+    goarch:
+      - amd64
+      - arm64
+
+archives:
+  - id: little_bigtable
+    formats:
+      - tar.gz
+    # Keep the archive names the same as the previous release workflow
+    # (little_bigtable-v0.2.1-linux-amd64.tar.gz).
+    name_template: "{{ .ProjectName }}-{{ .Tag }}-{{ .Os }}-{{ .Arch }}"
+    # The archive holds only the binary, as before. Without this, goreleaser
+    # would also add the LICENSE and README.
+    files:
+      - none*
+
+checksum:
+  name_template: checksums.txt
+  algorithm: sha256
+
+release:
+  # The release is created by hand in the GitHub UI; only attach the assets.
+  mode: keep-existing
+
+changelog:
+  disable: true

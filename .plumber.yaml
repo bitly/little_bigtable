@@ -1,0 +1,13 @@
+# Plumber configuration: the built-in checks, with these changes only.
+version: "2.0"
+extends: plumber:default
+github:
+  controls:
+    githubActionMustComeFromAuthorizedSources:
+      includePlumberDefaults: true
+      trustedGithubActions:
+        - wangyoucao577/go-release-action
+    # The release tags have no ruleset (https://getplumber.io/docs/cli/issues/ISSUE-510).
+    # Delete the two lines below once a tag ruleset exists in Settings > Rules.
+    tagMustBeProtected:
+      enabled: false

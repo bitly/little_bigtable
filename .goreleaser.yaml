@@ -34,6 +34,16 @@ checksum:
 release:
   # The release is created by hand in the GitHub UI; only attach the assets.
   mode: keep-existing
+  # Re-runs after a partial upload overwrite assets that already landed.
+  replace_existing_artifacts: true
+  # The release already exists, so goreleaser edits it. If make_latest is
+  # unset, GitHub may mark the release as "latest" even when it is an older
+  # version (e.g. a hotfix on an old tag). "legacy" lets GitHub choose by
+  # creation date and semver instead. This value is a GitHub API value that
+  # goreleaser does not document (its docs only show true/false), and it is
+  # untested. If an older release still becomes "latest", change this to
+  # "false" and mark the newest release as latest by hand in the GitHub UI.
+  make_latest: legacy
 
 changelog:
   disable: true

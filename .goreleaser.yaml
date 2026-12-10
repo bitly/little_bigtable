@@ -1,0 +1,49 @@
+version: 2
+
+project_name: little_bigtable
+
+builds:
+  - id: little_bigtable
+    main: .
+    binary: little_bigtable
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - linux
+      - darwin
+    goarch:
+      - amd64
+      - arm64
+
+archives:
+  - id: little_bigtable
+    formats:
+      - tar.gz
+    # Keep the archive names the same as the previous release workflow
+    # (little_bigtable-v0.2.1-linux-amd64.tar.gz).
+    name_template: "{{ .ProjectName }}-{{ .Tag }}-{{ .Os }}-{{ .Arch }}"
+    # The archive holds only the binary, as before. Without this, goreleaser
+    # would also add the LICENSE and README.
+    files:
+      - none*
+
+checksum:
+  name_template: checksums.txt
+  algorithm: sha256
+
+release:
+  # The release is created by hand in the GitHub UI; only attach the assets.
+  mode: keep-existing
+  # Re-runs after a partial upload overwrite assets that already landed.
+  replace_existing_artifacts: true
+  # The release already exists, so goreleaser edits it. If make_latest is
+  # unset, GitHub may mark the release as "latest" even when it is an older
+  # version (e.g. a hotfix on an old tag). "legacy" lets GitHub choose by
+  # creation date and semver instead. This value is a GitHub API value that
+  # goreleaser does not document (its docs only show true/false), and it is
+  # untested. If an older release still becomes "latest", change this to
+  # "false" and mark the newest release as latest by hand in the GitHub UI.
+  make_latest: legacy
+
+changelog:
+  disable: true
